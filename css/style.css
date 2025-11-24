@@ -1,0 +1,103 @@
+/* ---------------------------
+   Mobile-first (default)
+---------------------------- */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+header h1 {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px; /* yêu cầu 10px */
+  padding: 10px;
+}
+
+figure {
+  text-align: center;
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 0;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------------------------
+   1. Tablet View – min-width: 772px
+---------------------------- */
+
+@media (min-width: 772px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  figure {
+    border-radius: 50%; /* circular shape */
+    overflow: hidden;
+  }
+
+  /* Last figure takes both columns */
+  .grid figure:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* ---------------------------
+   2. Large Screen View – min-width: 992px
+---------------------------- */
+
+@media (min-width: 992px) {
+  /* Remove circular borders */
+  figure {
+    border-radius: 0;
+  }
+
+  /* Every third figure takes up both columns */
+  .grid figure:nth-child(3n) {
+    grid-column: span 2;
+  }
+}
+
+/* ---------------------------
+   3. Prefers Reduced Motion
+---------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------
+   4. Dark Mode
+---------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #111;
+    color: #eee;
+  }
+
+  figure {
+    background-color: #222;
+    border-color: black;
+    color: #ffeb80; /* vàng nhạt */
+  }
+
+  figcaption {
+    color: #ffeb80;
+  }
+}
